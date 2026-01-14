@@ -1,47 +1,47 @@
-# 🚀 Jogo do Número Secreto
+# 🚀 Secret Number Game
 
-Um jogo clássico de adivinhação desenvolvido com HTML, CSS e JavaScript. O objetivo é descobrir o número secreto (entre 1 e 10) no menor número de tentativas possível. O jogo fornece dicas e garante que cada número seja sorteado apenas uma vez por ciclo completo.
+A classic guessing game developed with HTML, CSS, and JavaScript. The goal is to discover the secret number (between 1 and 10) in as few attempts as possible. The game provides hints and ensures that each number is drawn only once per complete cycle.
 
-## ✨ Destaques do Projeto
+## ✨ Project Highlights
 
-* **Lógica Antirrepetição:** Utiliza uma lista (`listaDeNumerosSorteados`) para garantir que o número secreto não se repita até que todos os números no limite (1 a 10) tenham sido sorteados.
-* **Contador de Tentativas:** Registra o desempenho do jogador (mostra "tentativa" ou "tentativas" corretamente).
-* **Dicas Dinâmicas:** Orienta o jogador informando se o número secreto é "maior" ou "menor" que o chute.
-* **Acessibilidade de Voz:** Inclui a biblioteca `responsiveVoice.js` para ler as mensagens e interações do jogo em Português Brasileiro.
-* **Design Responsivo:** A interface se adapta para diferentes tamanhos de tela.
+* **No-Repetition Logic:** Uses a list (`listaDeNumerosSorteados`) to ensure that the secret number does not repeat until all numbers within the limit (1 to 10) have been drawn.
+* **Attempt Counter:** Records the player's performance (correctly shows "attempt" or "attempts").
+* **Dynamic Hints:** Guides the player by indicating if the secret number is "higher" or "lower" than the guess.
+* **Voice Accessibility:** Includes the `responsiveVoice.js` library to read the game messages and interactions in Brazilian Portuguese.
+* **Responsive Design:** The interface adapts to different screen sizes.
 
-## 🛠️ Tecnologias Utilizadas
+## 🛠️ Technologies Used
 
-| Tecnologia | Função |
+| Technology | Purpose |
 | :--- | :--- |
-| **HTML5** | Estrutura semântica do jogo. |
-| **CSS3** | Estilização, layout e responsividade. |
-| **JavaScript (ES6+)** | Lógica central do jogo (sorteio, verificação, contagem). |
-| **ResponsiveVoice.js** | Síntese de fala. |
+| **HTML5** | Semantic structure of the game. |
+| **CSS3** | Styling, layout, and responsiveness. |
+| **JavaScript (ES6+)** | Core game logic (drawing, checking, counting). |
+| **ResponsiveVoice.js** | Speech synthesis. |
 
-## 🔗 Como Usar (Instalação e Execução)
+## 🔗 How to Use (Installation and Execution)
 
-Este projeto é totalmente *front-end* e não requer instalação de servidor ou pacotes externos (além da biblioteca de voz, que é carregada via CDN).
+This project is fully *front-end* and does not require a server or external package installation (other than the voice library, which is loaded via CDN).
 
-1.  **Baixe os Arquivos:** Certifique-se de que os seguintes arquivos estão na mesma pasta:
-    * `index.html` (ou seu arquivo HTML)
-    * `app.js` (com a lógica do JavaScript)
-    * `style.css` (com o CSS de estilização)
-    * A pasta `img/` com os assets (`ia.png`, `code.png`, etc.).
-2.  **Execute:** Abra o arquivo **`index.html`** diretamente no seu navegador de preferência (Chrome, Edge, Firefox).
+1.  **Download the Files:** Make sure the following files are in the same folder:
+    * `index.html` (or your HTML file)
+    * `app.js` (with the JavaScript logic)
+    * `style.css` (with the styling CSS)
+    * The folder `img/` containing the assets (`ia.png`, `code.png`, etc.).
+2.  **Run:** Open the **`index.html`** file directly in your preferred browser (Chrome, Edge, Firefox).
 
-## 🕹️ Instruções de Jogo
+## 🕹️ Game Instructions
 
-1.  **Início:** O jogo começa com o número secreto sorteado e o contador de tentativas em 1.
-2.  **Chute:** Digite seu palpite no campo de texto e clique no botão **"Chutar"**.
-3.  **Resultado:**
-    * **Acerto:** O jogo parabeniza o jogador e exibe o total de tentativas. O botão **"Novo jogo"** é habilitado.
-    * **Erro:** O jogo indica se o número secreto é **maior** ou **menor**, incrementa o contador e limpa o campo de chute.
-4.  **Recomeçar:** Clique no botão **"Novo jogo"** para resetar o contador, sortear um novo número e desativar o botão de reinício.
+1.  **Start:** The game begins with the secret number drawn and the attempt counter set to 1.
+2.  **Guess:** Enter your guess in the text field and click the **"Guess"** button.
+3.  **Result:**
+    * **Correct:** The game congratulates the player and displays the total number of attempts. The **"New Game"** button is enabled.
+    * **Wrong:** The game indicates if the secret number is **higher** or **lower**, increments the counter, and clears the guess field.
+4.  **Restart:** Click the **"New Game"** button to reset the counter, draw a new number, and disable the restart button.
 
-## 📜 Trecho da Lógica (Sorteio)
+## 📜 Logic Snippet (Drawing)
 
-A função abaixo garante que, ao sortear um novo número, ele não esteja na lista de números já escolhidos na rodada atual:
+The function below ensures that when drawing a new number, it is not already in the list of numbers chosen in the current round:
 
 ```javascript
 function gerarNumeroAleatorio() {
@@ -53,11 +53,12 @@ function gerarNumeroAleatorio() {
     }
 
     if (listaDeNumerosSorteados.includes(numeroEscolhido)) {
-        // Se o número já foi sorteado, tenta novamente
+        // If the number has already been drawn, try again
         return gerarNumeroAleatorio(); 
     } else {
-        // Se for novo, adiciona à lista e retorna
+        // If it's new, add it to the list and return it
         listaDeNumerosSorteados.push(numeroEscolhido);
         return numeroEscolhido;
     }
 }
+```
